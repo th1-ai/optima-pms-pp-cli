@@ -1,0 +1,51 @@
+version: 2
+project_name: optima-pms-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: optima-pms-pp-cli
+    main: ./cmd/optima-pms-pp-cli
+    binary: optima-pms-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X optima-pms-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: optima-pms-pp-mcp
+    main: ./cmd/optima-pms-pp-mcp
+    binary: optima-pms-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: optima-pms-pp-cli
+    repository:
+      owner: piersthackray
+      name: homebrew-tap
+    homepage: "https://github.com/piersthackray/optima-pms-pp-cli"
+    description: "A Priority OData CLI that auto-discovers any Optima hotel install's actual schema, syncs locally"
+    install: |
+      bin.install "optima-pms-pp-cli"
+      bin.install "optima-pms-pp-mcp"

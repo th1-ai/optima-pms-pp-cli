@@ -1,0 +1,8 @@
+{
+  "descriptions": {
+    "folios_list": "List folios from the Optima PMS tenant via OData GET /FOLIOS. Optional: filter (OData $filter expression like \"STATUS eq 'O'\"), top (max rows, capped at MAXAPILINES). Returns an array of folio entities — useful for outstanding balances, channel reconciliation, or accounting export. Prefer the local-store path (sync first, then read via search or kpis) for large tenants since this hits live.",
+    "rates_list": "List rate plans from the Optima PMS tenant via OData GET /RATES. Optional: filter (e.g., \"RATECODE eq 'BAR'\"), select (comma-separated fields), top. Returns the rate plan entities (codes, descriptions, validity windows). Use this when you need the current published rate catalog; for historical rate movement use kpis or the local store after sync.",
+    "reservations_update": "Patch fields on an existing reservation via OData PATCH /RESERVATIONS/{key}. Required: key (the reservation primary key). The request body is a partial Entity — include only the fields you want to change. Returns the updated reservation entity, or HTTP 409 on a concurrent-modification conflict. Use this for stay-data corrections, status changes, or note edits; for new bookings call the create endpoint instead.",
+    "rooms_list": "List rooms (room inventory) from the Optima PMS tenant via OData GET /ROOMS. Optional: filter (e.g., \"ROOMTYPE eq 'STD'\"), select, top. Returns the room entities with code, type, floor, and status. Use this to enumerate physical inventory; for availability over a date range call the availability command instead."
+  }
+}

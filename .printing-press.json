@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-15T13:59:49.968915Z",
+  "printing_press_version": "4.24.0",
+  "api_name": "optima-pms",
+  "display_name": "Optima PMS",
+  "cli_name": "optima-pms-pp-cli",
+  "owner": "sreip",
+  "printer": "Sreip",
+  "printer_name": "Piers Thackray",
+  "spec_path": "optima-pms-spec.yaml",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:7d9b5813793682c6ec22df02b19fc2fed12d408d12362146b8f4d65e18a04ee0",
+  "run_id": "20260615-153629",
+  "category": "travel",
+  "description": "A Priority OData CLI that auto-discovers any Optima hotel install's actual schema, syncs locally, and answers the hospitality questions no single API call covers.",
+  "mcp_binary": "optima-pms-pp-mcp",
+  "mcp_tool_count": 25,
+  "mcp_ready": "full",
+  "api_version": "1.0",
+  "auth_type": "api_key",
+  "auth_env_vars": [
+    "PRIORITY_PAT"
+  ],
+  "novel_features": [
+    {
+      "name": "Hospitality form fingerprint",
+      "command": "metadata fingerprint",
+      "description": "Probe a tenant's $metadata and resolve which hospitality form names (RESERVATIONS vs HOTELRESV vs ...) this Optima install actually exposes."
+    },
+    {
+      "name": "Hotel readiness score",
+      "command": "discovery score",
+      "description": "Compute a 0-100 composite score for a prospect's automation surface (volume, channel diversity, folio drift, rate-plan count, sub-form depth)."
+    },
+    {
+      "name": "Discovery brief export",
+      "command": "discovery brief",
+      "description": "Render a deterministic markdown brief for a prospect (KPIs + readiness score + size + channel mix) suitable for pasting into Notion or a proposal."
+    },
+    {
+      "name": "Folio drift reconciler",
+      "command": "reconcile folios",
+      "description": "Flag folio entries that disagree with OTA totals, are open past departure, or belong to OTA-cancelled but PMS-active reservations."
+    },
+    {
+      "name": "Arrivals load forecast",
+      "command": "kpis arrivals-load",
+      "description": "Forward-looking next-N-day arrivals with day-by-day count, expected ADR, and channel split."
+    },
+    {
+      "name": "Multi-tenant KPI roll-up",
+      "command": "kpis roll-up",
+      "description": "Cross-property comparison of occupancy / ADR / RevPAR across every configured tenant's local store."
+    },
+    {
+      "name": "Channel mix breakdown",
+      "command": "kpis channel-mix",
+      "description": "Share of nights and share of revenue by OTA / direct / wholesale source, with per-channel ADR."
+    },
+    {
+      "name": "Schema catalog diff",
+      "command": "metadata diff",
+      "description": "Diff two cached $metadata snapshots (different tenants or same tenant at two timestamps); reports added/removed entity sets, key changes, sub-form changes."
+    }
+  ]
+}

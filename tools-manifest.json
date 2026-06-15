@@ -1,0 +1,395 @@
+{
+  "api_name": "optima-pms",
+  "base_url": "https://t.eu.priority-connect.online/odata/Priority/tabbtd38.ini/usdemo",
+  "description": "A Priority OData CLI that auto-discovers any Optima hotel install's actual schema, syncs locally, and answers the hospitality questions no single API call covers.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "api_key",
+    "header": "Authorization",
+    "in": "header",
+    "env_vars": [
+      "PRIORITY_PAT"
+    ],
+    "env_var_specs": [
+      {
+        "name": "PRIORITY_PAT",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "arrivals_list",
+      "description": "Computed view of reservations whose arrival date matches the given date (defaults to today). Joins reservations to guests, rooms, and rates from the local store; falls through to live OData if local store is stale. Optional: date, status. Returns array of Entity.",
+      "method": "GET",
+      "path": "/arrivals",
+      "params": [
+        {
+          "name": "date",
+          "type": "string",
+          "location": "query",
+          "description": "Date (default: today)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Status"
+        }
+      ]
+    },
+    {
+      "name": "availability_check",
+      "description": "Check room availability for a date range. Required: from, to. Optional: room_type. Returns array of Entity.",
+      "method": "GET",
+      "path": "/availability",
+      "params": [
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "From",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "To",
+          "required": true
+        },
+        {
+          "name": "room_type",
+          "type": "string",
+          "location": "query",
+          "description": "Room type"
+        }
+      ]
+    },
+    {
+      "name": "batch_run",
+      "description": "OData $batch endpoint. Send multipart/mixed body with N sub-requests; receive N sub-responses. Useful for atomic multi-entity operations or for staying under the 100 req/min throttle. Optional: requests. Returns the new BatchRunResponse.",
+      "method": "POST",
+      "path": "/$batch",
+      "params": [
+        {
+          "name": "requests",
+          "type": "array",
+          "location": "body",
+          "description": "Requests"
+        }
+      ]
+    },
+    {
+      "name": "channels_list",
+      "description": "List channel manager connections. Returns array of Entity.",
+      "method": "GET",
+      "path": "/CHANNELS",
+      "params": []
+    },
+    {
+      "name": "departures_list",
+      "description": "List departures for a date. Optional: date. Returns array of Entity.",
+      "method": "GET",
+      "path": "/departures",
+      "params": [
+        {
+          "name": "date",
+          "type": "string",
+          "location": "query",
+          "description": "Date"
+        }
+      ]
+    },
+    {
+      "name": "entities_create-entity",
+      "description": "Create an entity. Required: entity. Returns the new Entity.",
+      "method": "POST",
+      "path": "/entities/{entity}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_delete-entity",
+      "description": "Delete an entity by key. Required: entity, key. Destructive.",
+      "method": "DELETE",
+      "path": "/entities/{entity}/{key}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_get-entity-by-key",
+      "description": "Get a single entity by composite key. Required: entity, key. Returns the Entity.",
+      "method": "GET",
+      "path": "/entities/{entity}/{key}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Composite key (e.g., REFNUM=12345 or composite REFNUM=1,VARIANT=A)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_get-subform",
+      "description": "Get a sub-form (related entity collection). Required: entity, key, subform. Returns array of Entity.",
+      "method": "GET",
+      "path": "/entities/{entity}/{key}/{subform}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        },
+        {
+          "name": "subform",
+          "type": "string",
+          "location": "path",
+          "description": "Sub-form name (e.g., PORDERITEMS_SUBFORM)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_list",
+      "description": "Returns the OData service document (every entity set with name + kind + URL). On the demo tenant this returns ~3,500 entities; on Optima tenants it includes hospitality forms layered on top.",
+      "method": "GET",
+      "path": "/entities",
+      "params": []
+    },
+    {
+      "name": "entities_query-entity",
+      "description": "Reach any Priority entity (CUSTOMERS, ACCOUNTS, PART, etc.) with full OData query support. Use when no curated hospitality command applies. Required: entity. Returns array of Entity.",
+      "method": "GET",
+      "path": "/entities/{entity}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity set name (e.g.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_update-entity",
+      "description": "Update an entity by key. Required: entity, key. Partial update.",
+      "method": "PATCH",
+      "path": "/entities/{entity}/{key}",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_extfiles_list-attachments",
+      "description": "List attachments on an entity. Required: entity, key. Returns array of Entity.",
+      "method": "GET",
+      "path": "/entities/{entity}/{key}/EXTFILES",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "entities_extfiles_upload-attachment",
+      "description": "Upload an attachment to an entity. Required: entity, key.",
+      "method": "POST",
+      "path": "/entities/{entity}/{key}/EXTFILES",
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "location": "path",
+          "description": "Entity",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "folios_get",
+      "description": "Get a folio by key. Required: key. Returns the Entity.",
+      "method": "GET",
+      "path": "/FOLIOS/{key}",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "folios_list",
+      "description": "List folios from the Optima PMS tenant via OData GET /FOLIOS. Optional: filter (OData $filter expression like 'STATUS eq 'O''), top (max rows, capped at MAXAPILINES). Returns an array of folio entities — useful for outstanding balances, channel reconciliation, or accounting export. Prefer the local-store path (sync first, then read via search or kpis) for large tenants since this hits live.",
+      "method": "GET",
+      "path": "/FOLIOS",
+      "params": []
+    },
+    {
+      "name": "guests_get",
+      "description": "Get a guest profile by key. Required: key. Returns the Entity.",
+      "method": "GET",
+      "path": "/GUESTS/{key}",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "guests_list",
+      "description": "Lists guest profiles (CUSTOMERS or GUESTS per install). Returns array of Entity.",
+      "method": "GET",
+      "path": "/GUESTS",
+      "params": []
+    },
+    {
+      "name": "in-house_list",
+      "description": "Computed: reservations checked-in and not yet checked-out. Returns array of Entity.",
+      "method": "GET",
+      "path": "/in-house",
+      "params": []
+    },
+    {
+      "name": "metadata_get",
+      "description": "Returns the full schema for the tenant (every entity, key, navigation property). On Optima tenants this can exceed 10MB. The CLI caches per tenant for subsequent fingerprint/diff operations.",
+      "method": "GET",
+      "path": "/$metadata",
+      "params": []
+    },
+    {
+      "name": "rates_list",
+      "description": "List rate plans from the Optima PMS tenant via OData GET /RATES. Optional: filter (e.g., 'RATECODE eq 'BAR''), select (comma-separated fields), top. Returns the rate plan entities (codes, descriptions, validity windows). Use this when you need the current published rate catalog; for historical rate movement use kpis or the local store after sync.",
+      "method": "GET",
+      "path": "/RATES",
+      "params": []
+    },
+    {
+      "name": "reservations_get",
+      "description": "Get a reservation by key. Required: key. Returns the Entity.",
+      "method": "GET",
+      "path": "/RESERVATIONS/{key}",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Reservation reference (REFNUM)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_list",
+      "description": "Lists reservations from the tenant's reservations entity (canonical name resolved via `metadata fingerprint`). Supports OData filters for arrival date, status, channel, rate plan, and guest. Returns array of Entity.",
+      "method": "GET",
+      "path": "/RESERVATIONS",
+      "params": []
+    },
+    {
+      "name": "reservations_update",
+      "description": "Patch fields on an existing reservation via OData PATCH /RESERVATIONS/{key}. Required: key (the reservation primary key). The request body is a partial Entity — include only the fields you want to change. Returns the updated reservation entity, or HTTP 409 on a concurrent-modification conflict. Use this for stay-data corrections, status changes, or note edits; for new bookings call the create endpoint instead.",
+      "method": "PATCH",
+      "path": "/RESERVATIONS/{key}",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "location": "path",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rooms_list",
+      "description": "List rooms (room inventory) from the Optima PMS tenant via OData GET /ROOMS. Optional: filter (e.g., 'ROOMTYPE eq 'STD''), select, top. Returns the room entities with code, type, floor, and status. Use this to enumerate physical inventory; for availability over a date range call the availability command instead.",
+      "method": "GET",
+      "path": "/ROOMS",
+      "params": []
+    }
+  ]
+}

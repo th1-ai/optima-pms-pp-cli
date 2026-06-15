@@ -1,0 +1,16 @@
+# agentcookie.toml: secrets-bus adoption manifest v2
+# See docs/spec-agentcookie-secrets-bus-v2-adoption.md
+schema_version = 2
+name = "optima-pms-pp-cli"
+display_name = "Optima PMS"
+description = "A Priority OData CLI that auto-discovers any Optima hotel install's actual schema, syncs locally, and answers the hospitality questions no single API call covers."
+project_kind = "cli"
+
+[secrets.file]
+path = "~/.config/optima-pms-pp-cli/config.toml"
+
+[sync]
+default = false
+
+[sync.keys]
+PRIORITY_PAT = true

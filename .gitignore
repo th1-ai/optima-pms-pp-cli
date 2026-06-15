@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+/optima-pms-pp-cli
+/optima-pms-pp-mcp
+*.exe
+
+# Local config and runtime state
+.local-config.toml
+*.sqlite
+*.sqlite-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

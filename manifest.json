@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "optima-pms-pp-mcp",
+  "display_name": "Optima PMS",
+  "version": "0.0.0",
+  "description": "A Priority OData CLI that auto-discovers any Optima hotel install's actual schema, syncs locally, and answers the hospitality questions no single API call covers.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/optima-pms-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/optima-pms-pp-mcp",
+      "args": [],
+      "env": {
+        "PRIORITY_PAT": "${user_config.priority_pat}"
+      }
+    }
+  },
+  "user_config": {
+    "priority_pat": {
+      "type": "string",
+      "title": "PRIORITY_PAT",
+      "description": "Sets PRIORITY_PAT for the Optima PMS MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}
